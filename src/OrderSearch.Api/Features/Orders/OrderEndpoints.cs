@@ -7,5 +7,6 @@ public static class OrderEndpoints
     RouteGroupBuilder orders = app.MapGroup("/orders");
 
     orders.MapGet("/", ListOrders.HandleAsync);
+    orders.MapGet("/search", SearchOrders.HandleAsync).RequireAuthorization();
   }
 }

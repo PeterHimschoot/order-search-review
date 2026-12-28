@@ -30,6 +30,13 @@ dotnet run --project src/OrderSearch.Api --launch-profile http
 
 `GET http://localhost:5221/orders/` returns four orders.
 
+On the pull request branch, `/orders/search` requires JWT authentication. Configure
+`Authentication:Schemes:Bearer:Authority` with your HTTPS OpenID Connect issuer
+and `Authentication:Schemes:Bearer:ValidAudiences:0` with the API audience.
+Send an access token from that issuer in the `Authorization` header using the
+`Bearer` scheme.
+The existing `/orders/` endpoint remains anonymous and returns all orders.
+
 Create the demo repository, with the branch that adds the vulnerable search:
 
 ```powershell
@@ -60,6 +67,5 @@ gh pr create --base main --head add-order-search --title "Add order search by cu
 
 ## Left Out on Purpose
 
-- The search on the pull request branch is vulnerable on purpose. Never copy it
-- No authentication, authorization, input validation or paging
+- No input validation or paging
 - SQLite instead of SQL Server, so the API runs without a database server
