@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:5221
+
+### All orders
+GET {{baseUrl}}/orders/
+
+### Only on the pull request branch: the vulnerable search
+GET {{baseUrl}}/orders/search?customer=x'%20OR%20'1'%3D'1
